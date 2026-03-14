@@ -129,3 +129,18 @@ input:focus, select:focus { border-color: var(--teal-main); outline: none; box-s
 .btn-cta:hover, .btn-book:hover { background: var(--teal-dark); box-shadow: 0 5px 15px rgba(77, 182, 172, 0.4); }
 
 footer { text-align: center; padding: 30px; color: var(--grey-dark); font-size: 0.9rem; }
+
+/* --- RESPONSIVE SECTION (MAKING IT WORK ON MOBILE) --- */
+@media (max-width: 992px) {
+    .portal-container { grid-template-columns: 1fr; } /* Stack columns on tablets/phones */
+    .timeline-sidebar { display: none; } /* Hide timeline on mobile to keep it clean */
+    .brand-name { font-size: 2.2rem; }
+    .brand-logo { font-size: 2.5rem; }
+}
+
+@media (max-width: 600px) {
+    nav.visible { flex-direction: column; gap: 10px; text-align: center; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: center; }
+    .time-picker { grid-template-columns: repeat(2, 1fr); } /* 2 columns on small screens */
+    .hero h1 { font-size: 1.8rem; }
+}
