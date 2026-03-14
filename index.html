@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAW-SA | Modern Veterinary Clinic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="logo"><span>🐾</span> PAW-SA</div>
+        <div class="nav-links">
+            <button class="btn-nav" onclick="showPage('landing')" aria-label="Go to Home">Home</button>
+            <button class="btn-nav" onclick="showPage('portal')" aria-label="Go to Patient Portal">Patient Portal</button>
+            <button class="btn-nav dark-toggle" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode">🌓 Mode</button>
+            <button class="btn-exit" onclick="showPage('landing')" aria-label="Exit Portal">Exit</button>
+        </div>
+    </nav>
+
+    <section id="landing" class="page active" aria-labelledby="hero-title">
+        <div class="hero">
+            <div class="brand-header">
+                <span class="brand-logo">🐾</span>
+                <span class="brand-name">PAW-SA</span>
+            </div>
+            <h1 id="hero-title">Compassionate Care for Every Companion</h1>
+            <p>Welcome to PAW-SA, where modern technology meets a calm, aesthetic environment designed for your pet's comfort.</p>
+            <button class="btn-cta" onclick="startBooking()">Book an Appointment</button>
+        </div>
+
+        <div class="clinic-exploration">
+            <h2 class="section-title">Explore Our Clinic</h2>
+            <div class="tour-step">
+                <article class="tour-text">
+                    <h4>The Serene Reception</h4>
+                    <p>As you step inside, the scent of lavender and the soft ambient lighting immediately settle any nerves. Our lobby isn't just a waiting area; it's a quiet sanctuary featuring separate zones for cats and dogs to ensure a stress-free entry.</p>
+                </article>
+                <article class="tour-text">
+                    <h4>State-of-the-Art Suites</h4>
+                    <p>Explore our diagnostic wing, where we use silent ultrasound machines and digital X-rays. Every room is climate-controlled and soundproofed, allowing our veterinarians to focus entirely on your companion’s health in a peaceful setting.</p>
+                </article>
+                <article class="tour-text">
+                    <h4>The Recovery Lounge</h4>
+                    <p>For patients staying the day, our recovery lounge features orthopaedic bedding and constant monitoring. We believe healing happens best when your pet feels at home, surrounded by warmth and attentive care.</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <span class="icon" aria-hidden="true">🏥</span>
+                <h4>Modern Facility</h4>
+                <p>Equipped with the latest diagnostic tools and surgical suites for precise treatment.</p>
+            </div>
+            <div class="detail-card">
+                <span class="icon" aria-hidden="true">🩺</span>
+                <h4>Expert Vets</h4>
+                <p>Our team specializes in domestic and exotic pets, ensuring every patient is in safe hands.</p>
+            </div>
+            <div class="detail-card">
+                <span class="icon" aria-hidden="true">🌿</span>
+                <h4>Stress-Free Zone</h4>
+                <p>Designed with pheromone diffusers and soundproofing to keep your pets relaxed.</p>
+            </div>
+        </div>
+        
+        <div class="gallery-section">
+            <h3>Our Happy Patients</h3>
+            <div class="animal-grid">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=400" alt="Sleepy patient cat">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=400" alt="Happy patient dog">
+                <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=400" alt="Patient rabbit">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=400" alt="Patient puppy">
+            </div>
+        </div>
+    </section>
+
+    <section id="portal" class="page">
+        <div class="portal-container">
+            <aside class="timeline-sidebar" aria-labelledby="timelineTitle">
+                <h3 id="timelineTitle">Daily Timeline</h3>
+                <div class="timeline" id="timelineList"></div>
+            </aside>
+
+            <main class="scheduling-area">
+                <div class="calendar-controls">
+                    <button class="btn-nav" onclick="changeMonth(-1)" aria-label="Previous Month">❮</button>
+                    <h2 id="currentMonthDisplay">March 2026</h2>
+                    <button class="btn-nav" onclick="changeMonth(1)" aria-label="Next Month">❯</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid" role="grid"></div>
+
+                <div class="booking-form-card">
+                    <h3 id="formTitle">Schedule Appointment</h3>
+                    <div class="form-group">
+                        <label for="patientName" class="sr-only">Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Patient Name (e.g. Luna)" aria-required="true">
+                        
+                        <label for="visitReason" class="sr-only">Reason for Visit</label>
+                        <select id="visitReason" aria-required="true">
+                            <option value="" disabled selected>Reason for Visit</option>
+                            <option value="Checkup">General Checkup</option>
+                            <option value="Vaccine">Vaccination</option>
+                            <option value="Dental">Dental Care</option>
+                            <option value="Emergency">Urgent Care</option>
+                        </select>
+                    </div>
+                    <div class="time-picker" id="timePicker" role="radiogroup" aria-label="Select appointment time"></div>
+                    <button class="btn-book" onclick="bookAppointment()" id="bookBtn">Book Appointment</button>
+                </div>
+            </main>
+
+            <aside class="queue-sidebar" aria-labelledby="queueTitle">
+                <h3 id="queueTitle">Scheduled Queue</h3>
+                <div id="queueList"></div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+        <div class="modal">
+            <h2>Appointment Confirmed</h2>
+            <hr>
+            <p id="modalDetails"></p>
+            <button class="btn-cta" onclick="closeModal()">Close Details</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PAW-SA Veterinary Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
